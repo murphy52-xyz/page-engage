@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Page Engage</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="icon" type="image/png" sizes="36x36" href="assets/images/favicon-36x36.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&family=Oswald:wght@400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'pe-blue': '#1a56db',
+            'pe-hero': '#0062e0',
+            'pe-heading': '#0f2d7a',
+            'pe-body': '#64748b',
+            'pe-cta': '#42a000',
+            'pe-cta-hover': '#358000',
+            'pe-alt-bg': '#e8e8e8',
+            'pe-dark': '#223a49',
+            'pe-navy': '#0c2340',
+          },
+          fontFamily: {
+            'lato': ['Lato', 'sans-serif'],
+            'oswald': ['Oswald', 'sans-serif'],
+            'montserrat': ['Montserrat', 'sans-serif'],
+          },
+          maxWidth: {
+            'content': '1240px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #64748b;
+      margin: 0;
+      padding: 0;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #0f2d7a;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: #42a000;
+      color: #fff;
+      border-radius: 60px;
+      padding: 14px 36px;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-btn:hover { background: #358000; }
+    .section-padding { padding: 60px 20px; }
+    .max-content { max-width: 1240px; margin: 0 auto; }
+
+    /* Hero gradient — matches original Divi section */
+    .hero-bg {
+      background-color: #0062e0;
+      background-image: url('assets/images/PE-HERO-burple-reduced.png');
+      background-position: right 0px bottom 0px;
+      background-size: cover;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+
+    /* Star rating */
+    .stars { color: #f5a623; font-size: 20px; letter-spacing: 2px; }
+
+    /* Promo banner — matches original light bg with floral pattern */
+    .promo-banner {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #f8f4ef;
+      background-image: url('https://a.omappapi.com/users/0ea4e4f37ede/images/0b290385a4991679322668-banner-annual-spring.png');
+      background-size: cover;
+      background-position: center;
+      color: #333;
+      font-family: 'Montserrat', sans-serif;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .promo-banner.hidden { display: none; }
+    .promo-banner .title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #e46969;
+    }
+    .promo-banner .pricing { font-size: 16px; color: #545011; }
+    .promo-banner .pricing s { font-weight: 700; }
+    .promo-banner .pricing strong { font-size: 18px; }
+    .promo-banner .countdown {
+      display: flex;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .promo-banner .countdown .unit {
+      background: #fff;
+      border: 1px solid #eb7100;
+      border-radius: 100px;
+      padding: 5px 8px;
+      text-align: center;
+      min-width: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .promo-banner .countdown .unit .num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #889134;
+      line-height: 1;
+    }
+    .promo-banner .countdown .unit .label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(1,52,99,0.69);
+      letter-spacing: 0.8px;
+    }
+    .promo-banner .copy-btn {
+      background: #f15f4b;
+      border: 2px solid #fff;
+      color: #fff;
+      border-radius: 100px;
+      padding: 7px 14px;
+      font-size: 17px;
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .promo-banner .copy-btn:hover { background: #f48677; }
+    .promo-banner .close-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(0,143,151,0.51);
+      font-size: 22px;
+      cursor: pointer;
+      padding: 4px 8px;
+      line-height: 1;
+    }
+    .promo-banner .close-btn:hover { color: #333; }
+
+    /* FAQ & Review cards */
+    .faq-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    .faq-card h3 { color: #fff; font-size: 20px; margin-bottom: 12px; }
+    .faq-card p { color: rgba(255,255,255,0.8); font-size: 16px; }
+
+    .review-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .review-card h3 { color: #fff; font-size: 18px; margin-bottom: 8px; }
+    .review-card p { color: rgba(255,255,255,0.8); font-size: 15px; }
+    .review-card .review-for { color: rgba(255,255,255,0.5); font-size: 13px; font-style: italic; margin-top: 10px; }
+
+    /* Checkout form styling */
+    .checkout-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: 'Lato', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .checkout-input:focus { border-color: #1a56db; }
+
+    /* Contact form */
+    .contact-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 16px;
+      font-family: 'Lato', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-input:focus { border-color: #1a56db; }
+
+    /* Mobile hamburger */
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 3px;
+      background: #0f2d7a;
+      margin: 5px 0;
+      transition: 0.3s;
+      border-radius: 2px;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+    /* New feature gradient — matches original dark blue/purple with IG-style gradient overlay */
+    .new-feature-bg {
+      background: linear-gradient(135deg, #1a237e 0%, #4a148c 40%, #880e4f 70%, #bf360c 100%);
+      color: #fff;
+    }
+    .new-feature-bg h2, .new-feature-bg h3 { color: #fff; }
+    .new-feature-bg p { color: rgba(255,255,255,0.9); }
+
+    /* Vimeo responsive */
+    .vimeo-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .vimeo-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* Smooth transitions */
+    .mobile-nav {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .mobile-nav.open { max-height: 400px; }
+
+    /* Dark section bg */
+    .dark-section {
+      background: linear-gradient(180deg, #0c2340 0%, #162d50 100%);
+    }
+
+    @media (max-width: 768px) {
+      .promo-banner { font-size: 13px; padding: 8px 40px 8px 12px; gap: 8px; }
+      .promo-banner .title { font-size: 14px; }
+      .promo-banner .countdown .unit { min-width: 38px; padding: 3px 5px; }
+      .promo-banner .countdown .unit .num { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== FLOATING PROMO BANNER ===== -->
+  <div id="promo-banner" class="promo-banner">
+    <div style="text-align: center; line-height: 1.3;">
+      <div class="title">SPRING FLASH SALE - 50% OFF!</div>
+      <div class="pricing">Just <s>$89.99</s> Now <strong>$45/year</strong></div>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="unit"><span class="num" id="cd-hours">00</span><span class="label">Hr</span></div>
+      <div class="unit"><span class="num" id="cd-mins">00</span><span class="label">Min</span></div>
+      <div class="unit"><span class="num" id="cd-secs">00</span><span class="label">Sec</span></div>
+    </div>
+    <button class="copy-btn" onclick="copyPromoCode()">copy code: SPRINGFLASH</button>
+    <button class="close-btn" onclick="closeBanner()" aria-label="Close banner">&times;</button>
+  </div>
+
+  <!-- Spacer for fixed banner -->
+  <div id="banner-spacer" style="height: 52px;"></div>
+
+  <!-- ===== 1. TOP UTILITY BAR ===== -->
+  <div class="bg-pe-dark text-white text-sm">
+    <div class="max-content flex flex-col sm:flex-row items-center justify-between py-2 px-4 gap-2">
+      <div class="flex items-center gap-4">
+        <span>Sales: <a href="tel:+19045497616" class="hover:underline">(904) 549-7616</a></span>
+        <span class="hidden sm:inline">|</span>
+        <span>Customer Support: <a href="tel:+19045497600" class="hover:underline">(904) 549-7600</a></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://myagentdirectory.com/" class="hover:underline" target="_blank" rel="noopener">Search Directory</a>
+        <a href="https://homeasap.com/agent/login" class="hover:underline" target="_blank" rel="noopener">Agent Login</a>
+        <a href="https://about.homeasap.com/brand-awareness/real-estate-agent-directory/" class="hover:underline" target="_blank" rel="noopener">Join Directory</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 2. MAIN HEADER ===== -->
+  <header class="bg-white shadow-sm sticky z-50" id="main-header" style="top: 0;">
+    <div class="max-content flex items-center justify-between py-4 px-4">
+      <a href="#">
+        <img src="assets/images/PE-Logo-Horiz-Dark.svg" alt="Page Engage" class="h-10 md:h-12">
+      </a>
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-6 text-base font-semibold">
+        <a href="https://homeasap.com/agent/login" class="text-pe-heading hover:text-pe-blue transition" target="_blank" rel="noopener">Customer Log In</a>
+        <a href="#contact" class="text-pe-heading hover:text-pe-blue transition">Contact Us</a>
+        <a href="#checkout-container" class="cta-btn text-base py-3 px-6 scroll-to-checkout">Try Now</a>
+      </nav>
+      <!-- Mobile hamburger -->
+      <button class="md:hidden hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <!-- Mobile nav -->
+    <nav class="mobile-nav md:hidden bg-white border-t" id="mobile-nav">
+      <div class="flex flex-col items-center py-4 gap-4 text-base font-semibold">
+        <a href="https://homeasap.com/agent/login" class="text-pe-heading hover:text-pe-blue" target="_blank" rel="noopener">Customer Log In</a>
+        <a href="#contact" class="text-pe-heading hover:text-pe-blue" onclick="closeMenu()">Contact Us</a>
+        <a href="#checkout-container" class="cta-btn text-base py-3 px-6 scroll-to-checkout" onclick="closeMenu()">Try Now</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== 3. HERO SECTION ===== -->
+  <section class="hero-bg text-white relative overflow-hidden" style="padding: 75px 20px 85px;">
+    <div class="max-content relative z-10 flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+      <!-- Left -->
+      <div class="flex-1 text-left">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-black mb-6 !text-white leading-tight" style="text-shadow: 0 0 0.3em rgba(30,40,50,0.3);">Automated Facebook Posting For Agents</h2>
+        <p class="text-lg md:text-xl mb-6 text-white/90">Save time and increase your business page engagement with automated homebuyer and seller Facebook content!</p>
+        <ul class="space-y-2 mb-8 text-white/90 text-base md:text-lg list-disc pl-6">
+          <li>Set your posting schedule and our Facebook experts handle the rest.</li>
+          <li>Content works with any local market!</li>
+          <li>Content will be posted from thousands of images and articles curated specifically for real estate.</li>
+          <li>Watch your Facebook page engagement and interactions grow!</li>
+        </ul>
+        <div class="mb-4">
+          <a href="#checkout-container" class="cta-btn text-lg py-4 px-10 scroll-to-checkout">TRY PAGE ENGAGE</a>
+        </div>
+        <p class="text-white/90 text-base mt-6">
+          Only <s class="opacity-70">$89.99</s> <strong class="text-white text-xl">$45</strong> for an entire year! Use promo code <span class="bg-black/40 rounded px-3 py-1 font-bold text-white tracking-wider">SPRINGHALF</span> at checkout.
+        </p>
+      </div>
+      <!-- Right — hero image extends and overflows like original -->
+      <div class="flex-1 flex justify-center lg:justify-end relative" style="min-width: 0;">
+        <img src="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-HEADER_3-BROWSER_WITH_POSTS.png" alt="Page Engage browser mockup" class="w-full drop-shadow-2xl" style="max-width: none; width: 110%; margin-right: -10%; margin-bottom: -10%;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4. FEATURE A: More Comments, Likes and Shares (text left 40%, image right 60%) ===== -->
+  <section class="section-padding bg-pe-alt-bg border-t border-b border-gray-300">
+    <div class="max-content flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+      <div class="w-full lg:w-[40%] text-left">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-5">More Comments, Likes and Shares</h2>
+        <p class="mb-6 text-lg">Our posts are proven to get more interaction from the audience. You'll see more prospects commenting on your posts as well as liking and sharing with their friends. This gets you in front of a larger audience on Facebook.</p>
+        <a href="#checkout-container" class="cta-btn scroll-to-checkout">TRY PAGE ENGAGE</a>
+      </div>
+      <div class="w-full lg:w-[60%] flex justify-center">
+        <img src="assets/images/PE-POSTS_WITH_LIKES.png" alt="Posts with likes and shares" class="w-full" style="max-width: none; margin: -5%;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 5. FEATURE B: You Still Have Full Control (image left 60%, text right 40%) ===== -->
+  <section class="section-padding bg-pe-alt-bg border-b border-gray-300">
+    <div class="max-content flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+      <div class="w-full lg:w-[60%] flex justify-center order-2 lg:order-1">
+        <img src="assets/images/PE-customize-UI-1030x683-reduced.png" alt="Customize UI" class="w-full" style="max-width: none; margin: -5%;">
+      </div>
+      <div class="w-full lg:w-[40%] text-left order-1 lg:order-2">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-5">You Still Have Full Control</h2>
+        <p class="mb-6 text-lg">Once Page Engage posts to your Facebook page, you have the ability to edit posts as you see fit for your brand. You can also post your own content whenever you like just like you did before Page Engage. It's also fine to just set it, forget it and leave it all to Page Engage!</p>
+        <a href="#checkout-container" class="cta-btn scroll-to-checkout">TRY PAGE ENGAGE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 6. FEATURE C: Look Like a Social Media Pro (text left 40%, image right 60%) ===== -->
+  <section class="section-padding bg-pe-alt-bg border-b border-gray-300">
+    <div class="max-content flex flex-col lg:flex-row items-center gap-6 lg:gap-10">
+      <div class="w-full lg:w-[40%] text-left">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-5">Look Like a Social Media Pro</h2>
+        <p class="mb-6 text-lg">Every image and article posted is chosen with the specific objective of captivating and expanding your audience. Impress potential buyers and sellers with content that shows you're a tech-savvy agent on top of the latest trends.</p>
+        <a href="#checkout-container" class="cta-btn scroll-to-checkout">TRY PAGE ENGAGE</a>
+      </div>
+      <div class="w-full lg:w-[60%] flex justify-center">
+        <img src="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-post-examples.png" alt="Post examples" class="w-full" style="max-width: none; margin: -5%;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. NEW FEATURE: Category Filters ===== -->
+  <section class="new-feature-bg section-padding">
+    <div class="max-content flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+      <div class="flex-1 text-left">
+        <h3 class="font-bold text-lg uppercase tracking-wider mb-2" style="color: #ffab40;">NEW FEATURE:</h3>
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-5">Make Your Content More Relevant to Your Market with Category Filters!</h2>
+        <p class="mb-6 text-lg">We've added a new layer of customization to the content that is automatically posted to your Facebook business page. You now have <strong>23 New Categories</strong> to choose from as filters to ensure your content aligns with your brand. This includes locally relevant posts that fit with the market area you serve!</p>
+        <a href="#checkout-container" class="cta-btn scroll-to-checkout">TRY PAGE ENGAGE</a>
+      </div>
+      <div class="flex-1 flex justify-center">
+        <img src="assets/images/PE-categories-graphic-phone-tidy-1.png" alt="Category filters phone mockup" class="w-full max-w-md lg:max-w-lg drop-shadow-xl">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. VIDEO + HOW IT WORKS ===== -->
+  <section class="section-padding bg-white">
+    <div class="max-content flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+      <div class="flex-1">
+        <div class="vimeo-wrapper">
+          <iframe src="https://player.vimeo.com/video/117618543?dnt=1&title=0&byline=0&portrait=0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Page Engage from Home ASAP"></iframe>
+        </div>
+      </div>
+      <div class="flex-1 text-left">
+        <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4">Here's How It Works</h2>
+        <h4 class="text-lg md:text-xl font-bold text-pe-heading mb-4">Select your page. Set a schedule. We start posting.</h4>
+        <p class="mb-6 text-lg">Page Engage takes less than a minute to setup. You just select your Facebook business page, set the days of the week you want us to post and we start posting to your page. It's that simple!</p>
+        <a href="#checkout-container" class="cta-btn scroll-to-checkout">TRY PAGE ENGAGE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 9. BROKERAGE LOGOS BAR ===== -->
+  <section class="section-padding bg-white border-t border-gray-200">
+    <div class="max-content text-center">
+      <h2 class="text-xl md:text-2xl font-bold mb-8">Used by agents in these brokerages &amp; more</h2>
+      <img src="assets/images/brokerage-logos-gray-mobile.png" alt="Brokerage logos" class="max-w-full mx-auto opacity-80">
+    </div>
+  </section>
+
+  <!-- ===== 10. SAMPLE POSTS ===== -->
+  <section class="section-padding bg-pe-alt-bg border-t border-gray-300">
+    <div class="max-content text-center">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-3">Fresh Content Handpicked by Our Team</h2>
+      <h3 class="text-lg text-pe-body font-normal mb-8">Click an image below to preview a sample post.</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <a href="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-POST-example_3.png" target="_blank" rel="noopener" class="block overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+          <img src="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-POST-example_3.png" alt="Sample post 3" class="w-full h-auto hover:scale-105 transition-transform duration-300">
+        </a>
+        <a href="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-POST-example_2.png" target="_blank" rel="noopener" class="block overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+          <img src="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-POST-example_2.png" alt="Sample post 2" class="w-full h-auto hover:scale-105 transition-transform duration-300">
+        </a>
+        <a href="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-POST-example_1.png" target="_blank" rel="noopener" class="block overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+          <img src="https://embed.homeasap.com/wp-content/uploads/2021/10/PE-POST-example_1.png" alt="Sample post 1" class="w-full h-auto hover:scale-105 transition-transform duration-300">
+        </a>
+      </div>
+      <a href="#checkout-container" class="cta-btn scroll-to-checkout">TRY PAGE ENGAGE</a>
+    </div>
+  </section>
+
+  <!-- ===== 11. CHECKOUT SECTION ===== -->
+  <section class="section-padding bg-white" id="checkout-container">
+    <div class="max-content flex flex-col lg:flex-row gap-10 lg:gap-16">
+      <!-- Left: Checkout form -->
+      <div class="flex-1 lg:flex-[0_0_58%]">
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">Checkout</h2>
+        <h3 class="text-lg text-pe-body mb-6">Product: Page Engage for Facebook&nbsp;&nbsp;&nbsp;&nbsp;Plan: Annual</h3>
+        <!-- HomeASAP External Checkout Form -->
+        <form data-ha-checkout
+              data-price-id="price_PageEngage_annual"
+              data-mode="subscription"
+              data-success-url="/Directory/Services/PageEngage/Setup"
+              data-duplicate-product-redirect-url="/Directory/Services/PageEngage/Setup"
+              data-meta-campaign-source="pageengage-website"
+              class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">First Name</label>
+              <input type="text" name="first-name" class="checkout-input" required>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-1">Last Name</label>
+              <input type="text" name="last-name" class="checkout-input" required>
+            </div>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+            <input type="email" name="email" class="checkout-input" required>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Have a coupon code? (Case-sensitive)</label>
+            <input type="text" name="coupon-id" class="checkout-input" placeholder="Promo code (optional)">
+          </div>
+          <div class="bg-gray-50 border rounded-lg p-4 flex items-center justify-between">
+            <span class="font-semibold text-gray-700 text-lg">Total Amount:</span>
+            <span class="font-bold text-2xl text-pe-heading">$89.99 <span class="text-base font-normal text-gray-500">/year</span></span>
+          </div>
+          <button type="submit" class="w-full bg-pe-cta text-white font-bold py-4 rounded-md text-lg hover:bg-pe-cta-hover transition">Pay with Card</button>
+          <div class="flex items-center gap-4 justify-center mt-2">
+            <img src="assets/images/Powered-by-Stripe-blurple.svg" alt="Powered by Stripe" class="h-7">
+            <img src="assets/images/CC-icons.svg" alt="Credit card icons" class="h-7">
+          </div>
+          <p class="text-sm text-gray-500 text-center mt-3">By completing your purchase, you confirm that you've read and accept our <a href="https://v2.n-play.com/NPlay.AgentDirectory.Web/TermsOfUse" class="text-pe-blue hover:underline" target="_blank" rel="noopener">Terms of Service</a>. Your service will auto-renew at the end of your plan period using the default payment method until canceled by you.</p>
+          <div class="flex justify-center mt-2">
+            <img src="assets/images/Secure-Site-Seal-AlphaSSL.webp" alt="Secure Site Seal" class="h-12">
+          </div>
+        </form>
+      </div>
+      <!-- Right: Company info -->
+      <div class="flex-1 lg:flex-[0_0_38%]">
+        <div class="bg-gray-50 rounded-lg p-8 border">
+          <img src="assets/images/READ-HOMEASAP-LOGOS_Home-ASAP.svg" alt="Home ASAP" class="h-10 mb-6">
+          <div class="space-y-4 text-base">
+            <div>
+              <p class="font-bold text-gray-800">CALL US:</p>
+              <p><strong>Sales:</strong> <a href="tel:9045497616" class="text-pe-blue hover:underline">904-549-7616</a></p>
+              <p><strong>Customer Support:</strong> <a href="tel:9045497600" class="text-pe-blue hover:underline">904-549-7600</a></p>
+            </div>
+            <div>
+              <p class="font-bold text-gray-800">EMAIL US:</p>
+              <p><strong>Sales:</strong> <a href="mailto:sales@homeasap.com" class="text-pe-blue hover:underline">sales@homeasap.com</a></p>
+              <p><strong>Customer Support:</strong> <a href="mailto:cs@homeasap.com" class="text-pe-blue hover:underline">cs@homeasap.com</a></p>
+            </div>
+            <p class="text-gray-600">Available Monday-Friday 9AM-5PM EST</p>
+            <div>
+              <p>PO Box 953</p>
+              <p>Ponte Vedra Beach, FL 32004</p>
+            </div>
+            <a href="https://v2.n-play.com/NPlay.AgentDirectory.Web/TermsOfUse" class="text-pe-blue hover:underline block" target="_blank" rel="noopener">Terms of Use</a>
+          </div>
+          <div class="mt-8 text-center">
+            <img src="assets/images/guarantee-2-compressed.png" alt="Money back guarantee" class="h-24 mx-auto mb-4">
+            <h3 class="text-xl font-bold text-pe-heading mb-2">100% Money Back Guarantee</h3>
+            <p class="text-sm text-gray-600">We know you'll love our products. That's why we offer a 30-day no questions asked money back guarantee. Just let us know if it's not for you, and we'll refund your payment promptly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 12. FAQ SECTION ===== -->
+  <section class="dark-section section-padding">
+    <div class="max-content">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-10 !text-white">Frequently Asked Questions</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="faq-card">
+          <h3>Does Page Engage post to my personal Facebook page or my business page?</h3>
+          <p>Our Page Engage team posts to your Facebook business page. When you set up your service you can choose the business page(s) you want us to post to.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Am I able to edit the posts?</h3>
+          <p>Yes. Our Page Engage team will post to your page as if you did it yourself. You can edit any of the posts like you normally would.</p>
+        </div>
+        <div class="faq-card">
+          <h3>Does it cost extra to have it post every day?</h3>
+          <p>No. You can set your schedule to post every day at no additional cost!</p>
+        </div>
+        <div class="faq-card">
+          <h3>Does every agent get the same content?</h3>
+          <p>No. Our Page Engage team pulls from a large database of content that is being added to on a daily basis, so it is very rare that multiple users will receive the same content on the same day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13. CUSTOMER REVIEWS SECTION ===== -->
+  <section class="dark-section section-padding border-t border-white/10">
+    <div class="max-content">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-center mb-10 !text-white">Customer Reviews</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★☆</div>
+          <h3>4/5 - Very impressed</h3>
+          <p>I can't believe how easy it was to start using Page Engage! I wasn't sure what to expect at first, but now that I have it, I can't imagine having a Facebook business page without this service. Thank you!</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - Exceeded my expectations</h3>
+          <p>Did not know what to expect, or even if this service would be worth it. I can definitely say it's worth way more than the price I paid! Page Engage has allowed me to stay relevant in the minds of potential leads, and often I am the first name they think of when they are buying or selling a home. Money well spent!!</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - This helped put me on the map!</h3>
+          <p>I didn't have much of an identity online as a real estate agent. Page Engage helped change that. Setting up my account was easy, and the content posted on my behalf is beautifully photographed imagery that captures the attention of my Facebook followers. I would definitely recommend to others!</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - Seamless Integration</h3>
+          <p>Very impressed with how easy it was to integrate this service into my facebook business page. The automated content allows me to stay engaged with followers online, helping to expand my brand and generate potential leads.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★☆</div>
+          <h3>4/5 - Keeps me in the loop</h3>
+          <p>Maintaining a steady presence on Facebook is difficult, especially when I have such a hectic schedule. My rep at Page Engage helps me stay relevant by picking custom content for my page, and I can easily revise any post that appears on my page.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - Love Page Engage!</h3>
+          <p>I love seeing the new likes and comments pop up in my notifications panel! Staying in contact with people on Facebook gives me a chance to get more potential clients, and definitely helps build my brand as a business.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - Creative force behind my postings</h3>
+          <p>Until I started to use Page Engage, my attempts at using social media were haphazard, at best. It has been the creative force behind my wonderful new postings. My views and likes have increased in the short amount of time and I look forward to continuing to grow my activity.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - Difference is night and day</h3>
+          <p>I really like the new posts you're putting on my page. You're doing a really great job. The difference is night and day compared to what it was to how my page is now! I really appreciate the effort you're putting in.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - A valuable service</h3>
+          <p>I'm very happy with the articles posted to my page and pictures. They are very helpful for educating people on what to expect during the process, requirements for buying, and more. I've noticed that people are commenting on my posts more, especially the pictures. I've had more conversations that have led to two new clients in only a month.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★☆</div>
+          <h3>4/5 - Saves me a lot of time</h3>
+          <p>I'm way too busy to spend time finding stuff to post on my Facebook page so this has been a huge help and time saver. My page was pretty much empty but now it looks like I'm on there all the time posting it myself.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★☆</div>
+          <h3>4/5 - Great postings</h3>
+          <p>I have been using Page Engage for over a year and really like it. It is a great way of engaging people in comments and reminding them you are a Realtor.</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - More than worth it</h3>
+          <p>I love the posts on my page and so do my fans! I have been getting tons of comments and messages about the new house pictures. People seem very impressed with the improvements to my page and are coming to me asking for my advice because they think of me as "the local expert"!</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - Love it!</h3>
+          <p>People comment on my stuff all the time! I love that it keeps me in front of people who like my page. I had a lot of trouble trying to come up with things to post but Page Engage has taken care of everything for me!</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars mb-2">★★★★★</div>
+          <h3>5/5 - You just can't beat the price</h3>
+          <p>I was unfortunately paying 3 times what I'm paying now for Page Engage with another company that actually offered less content options. The new posts on my page are getting even more likes and comments while I pay less. Really wish I would've found them sooner!</p>
+          <div class="review-for">Review for Page Engage</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 14. CONTACT FORM SECTION ===== -->
+  <section class="section-padding bg-white border-t-4 border-pe-blue" id="contact">
+    <div class="max-content flex flex-col lg:flex-row gap-10 lg:gap-16">
+      <!-- Left: Contact form -->
+      <div class="flex-1 lg:flex-[0_0_58%]">
+        <h2 class="text-2xl md:text-3xl font-bold mb-6">Contact Us</h2>
+        <form class="space-y-4" onsubmit="event.preventDefault()">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Name</label>
+            <input type="text" class="contact-input" placeholder="Your name">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+            <input type="email" class="contact-input" placeholder="Your email">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">How can we help you?</label>
+            <textarea class="contact-input" rows="5" placeholder="Your message"></textarea>
+          </div>
+          <!-- Honeypot -->
+          <div style="position:absolute;left:-9999px;" aria-hidden="true">
+            <label>If you are a human seeing this field, please leave it empty.
+              <input type="text" name="honeypot" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+          <button type="submit" class="cta-btn">Submit</button>
+        </form>
+      </div>
+      <!-- Right: Company info -->
+      <div class="flex-1 lg:flex-[0_0_38%]">
+        <div class="bg-gray-50 rounded-lg p-8 border">
+          <img src="assets/images/READ-HOMEASAP-LOGOS_Home-ASAP.svg" alt="Home ASAP" class="h-10 mb-6">
+          <div class="space-y-4 text-base">
+            <div>
+              <p class="font-bold text-gray-800">CALL US:</p>
+              <p><strong>Sales:</strong> <a href="tel:9045497616" class="text-pe-blue hover:underline">904-549-7616</a></p>
+              <p><strong>Customer Support:</strong> <a href="tel:9045497600" class="text-pe-blue hover:underline">904-549-7600</a></p>
+            </div>
+            <div>
+              <p class="font-bold text-gray-800">EMAIL US:</p>
+              <p><strong>Sales:</strong> <a href="mailto:sales@homeasap.com" class="text-pe-blue hover:underline">sales@homeasap.com</a></p>
+              <p><strong>Customer Support:</strong> <a href="mailto:cs@homeasap.com" class="text-pe-blue hover:underline">cs@homeasap.com</a></p>
+            </div>
+            <p class="text-gray-600">Available Monday-Friday 9AM-5PM EST</p>
+            <div>
+              <p>PO Box 953</p>
+              <p>Ponte Vedra Beach, FL 32004</p>
+            </div>
+            <a href="https://v2.n-play.com/NPlay.AgentDirectory.Web/TermsOfUse" class="text-pe-blue hover:underline block" target="_blank" rel="noopener">Terms of Use</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 15. FOOTER ===== -->
+  <footer class="bg-pe-dark text-white text-center py-6 px-4 text-sm">
+    <div class="max-content">
+      <p>&copy; <span id="footer-year"></span> Home ASAP, Inc. All Rights Reserved.</p>
+      <div class="flex items-center justify-center gap-4 mt-2">
+        <a href="#" class="hover:underline">Privacy Policy</a>
+        <span>|</span>
+        <a href="https://v2.n-play.com/NPlay.AgentDirectory.Web/TermsOfUse" class="hover:underline" target="_blank" rel="noopener">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- HomeASAP Checkout Scripts -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="https://custom-scripts.homeasapcontent.com/external-checkout.js"></script>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // Footer year
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // ---- Promo Banner ----
+    (function() {
+      const banner = document.getElementById('promo-banner');
+      const spacer = document.getElementById('banner-spacer');
+      if (sessionStorage.getItem('pe-banner-closed')) {
+        banner.classList.add('hidden');
+        spacer.style.height = '0';
+      }
+    })();
+
+    function closeBanner() {
+      document.getElementById('promo-banner').classList.add('hidden');
+      document.getElementById('banner-spacer').style.height = '0';
+      sessionStorage.setItem('pe-banner-closed', '1');
+    }
+
+    function copyPromoCode() {
+      navigator.clipboard.writeText('SPRINGFLASH').then(function() {
+        const btn = document.querySelector('.copy-btn');
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(function() { btn.textContent = orig; }, 2000);
+      });
+    }
+
+    // ---- Countdown Timer ----
+    (function() {
+      const target = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+      function update() {
+        const now = new Date();
+        let diff = target - now;
+        if (diff < 0) diff = 0;
+        const totalHours = Math.floor(diff / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById('cd-hours').textContent = String(totalHours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // ---- Smooth Scroll ----
+    document.querySelectorAll('.scroll-to-checkout, a[href="#checkout-container"]').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.getElementById('checkout-container');
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ---- Mobile Hamburger Menu ----
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+    });
+    function closeMenu() {
+      hamburger.classList.remove('active');
+      mobileNav.classList.remove('open');
+    }
+
+    // ---- Adjust header & spacer for banner ----
+    (function() {
+      const header = document.getElementById('main-header');
+      const banner = document.getElementById('promo-banner');
+      const spacer = document.getElementById('banner-spacer');
+      function adjustLayout() {
+        if (!banner.classList.contains('hidden')) {
+          const bh = banner.offsetHeight;
+          header.style.top = bh + 'px';
+          spacer.style.height = (bh + header.offsetHeight) + 'px';
+        } else {
+          header.style.top = '0';
+          spacer.style.height = header.offsetHeight + 'px';
+        }
+      }
+      adjustLayout();
+      window.addEventListener('resize', adjustLayout);
+      window.addEventListener('load', adjustLayout);
+      const observer = new MutationObserver(adjustLayout);
+      observer.observe(banner, { attributes: true, attributeFilter: ['class'] });
+    })();
+  </script>
+
+</body>
+</html>
